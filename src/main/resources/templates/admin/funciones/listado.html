@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Funciones | Cine Luciérnaga</title>
+</head>
+<body>
+    <h1>Administrar funciones</h1>
+    <a th:href="@{/admin}">Volver al panel</a>
+    <a th:href="@{/admin/funciones/nueva}">Agregar función</a>
+
+    <p th:if="${confirmacion != null}" th:text="${confirmacion}"></p>
+    <p th:if="${error != null}" th:text="${error}"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Película</th>
+                <th scope="col">Sala</th>
+                <th scope="col">Fecha y hora</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Capacidad</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="funcion : ${funciones}">
+                <td th:text="${funcion.pelicula.titulo}"></td>
+                <td th:text="${funcion.sala}"></td>
+                <td th:text="${#temporals.format(funcion.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                <td>₡<span th:text="${funcion.precio}"></span></td>
+                <td th:text="${funcion.capacidad}"></td>
+                <td th:text="${funcion.activa ? 'Activa' : 'Inactiva'}"></td>
+                <td>
+                    <a th:href="@{/admin/funciones/{id}(id=${funcion.id})}">Consultar</a>
+                    <a th:href="@{/admin/funciones/{id}/editar(id=${funcion.id})}">Editar</a>
+                    <form th:if="${funcion.activa}" method="post"
+                          th:action="@{/admin/funciones/{id}/desactivar(id=${funcion.id})}">
+                        <button type="submit">Desactivar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis reservas | Cine Luciérnaga</title>
+</head>
+<body>
+   <h1 th:text="${detalleReserva == true ? 'Detalle de reserva' : 'Mis reservas'}">
+    Mis reservas
+</h1>
+<a th:if="${detalleReserva == true}" th:href="@{/reservas}">Ver todas mis reservas</a>
+    <a th:href="@{/cartelera}">Volver a la cartelera</a>
+
+    <p th:if="${confirmacion != null}" th:text="${confirmacion}"></p>
+    <p th:if="${error != null}" th:text="${error}"></p>
+
+    <p th:if="${#lists.isEmpty(reservas)}">Todavía no tenés reservas.</p>
+
+    <table th:unless="${#lists.isEmpty(reservas)}">
+        <thead>
+            <tr>
+                <th scope="col">Película</th>
+                <th scope="col">Sala</th>
+                <th scope="col">Fecha y hora de la función</th>
+                <th scope="col">Entradas</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="reserva : ${reservas}">
+                <td th:text="${reserva.funcion.pelicula.titulo}"></td>
+                <td th:text="${reserva.funcion.sala}"></td>
+                <td th:text="${#temporals.format(reserva.funcion.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${reserva.cantidad}"></td>
+                <td th:text="${reserva.estado}"></td>
+                <td>
+                    <a th:unless="${detalleReserva == true}"
+   th:href="@{/reservas/{id}(id=${reserva.id})}">Consultar</a>
+                    <form th:if="${reserva.estado == 'CONFIRMADA'}"
+                          method="post"
+                          th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}">
+                        <button type="submit">Cancelar reserva</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

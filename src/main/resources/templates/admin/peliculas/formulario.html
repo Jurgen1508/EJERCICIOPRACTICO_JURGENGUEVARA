@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Película | Cine Luciérnaga</title>
+</head>
+<body>
+    <h1 th:text="${soloLectura ? 'Consultar película' :
+            (pelicula.id == null ? 'Agregar película' : 'Editar película')}"></h1>
+
+    <a th:href="@{/admin/peliculas}">Volver al listado</a>
+    <p th:if="${error != null}" th:text="${error}"></p>
+
+    <form method="post" th:action="@{/admin/peliculas/guardar}"
+          th:object="${pelicula}">
+        <input type="hidden" th:field="*{id}">
+
+        <p>
+            <label for="titulo">Título</label>
+            <input type="text" th:field="*{titulo}" maxlength="150"
+                   required th:readonly="${soloLectura}">
+        </p>
+
+        <p>
+            <label for="genero">Género</label>
+            <input type="text" th:field="*{genero}" maxlength="80"
+                   required th:readonly="${soloLectura}">
+        </p>
+
+        <p>
+            <label for="duracionMin">Duración en minutos</label>
+            <input type="number" th:field="*{duracionMin}" min="1" max="65535"
+                   required th:readonly="${soloLectura}">
+        </p>
+
+        <p>
+            <label for="sinopsis">Sinopsis</label>
+            <textarea th:field="*{sinopsis}" maxlength="1000" rows="4"
+                      required th:readonly="${soloLectura}"></textarea>
+        </p>
+
+        <p th:if="${pelicula.id != null}">
+            Estado: <span th:text="${pelicula.activa ? 'Activa' : 'Inactiva'}"></span>
+        </p>
+
+        <button th:unless="${soloLectura}" type="submit">Guardar</button>
+    </form>
+</body>
+</html>

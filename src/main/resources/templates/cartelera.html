@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cartelera | Cine Luciérnaga</title>
+</head>
+<body>
+    <h1>Cartelera</h1>
+    <a th:href="@{/}">Volver al inicio</a>
+<a th:if="${puedeVerReservas}" th:href="@{/reservas}">Mis reservas</a>
+    <form method="get" th:action="@{/cartelera}">
+        <label for="desde">Desde</label>
+        <input id="desde" type="date" name="desde" th:value="${desde}" required>
+        <label for="hasta">Hasta</label>
+        <input id="hasta" type="date" name="hasta" th:value="${hasta}" required>
+        <button type="submit">Filtrar por fechas</button>
+    </form>
+
+    <form method="get" th:action="@{/cartelera}">
+        <label for="genero">Género</label>
+        <input id="genero" name="genero" th:value="${genero}" required>
+        <button type="submit">Filtrar por género</button>
+    </form>
+
+    <form method="get" th:action="@{/cartelera}">
+        <label for="titulo">Título</label>
+        <input id="titulo" name="titulo" th:value="${titulo}" required>
+        <button type="submit">Buscar por título</button>
+    </form>
+
+    <a th:href="@{/cartelera}">Quitar filtros</a>
+
+    <p th:if="${error != null}" th:text="${error}"></p>
+    <p th:if="${error == null and #lists.isEmpty(funciones)}">
+        No hay funciones disponibles para esta búsqueda.
+    </p>
+
+    <article th:each="funcion : ${funciones}">
+        <h2 th:text="${funcion.pelicula.titulo}"></h2>
+        <p th:text="${funcion.pelicula.genero}"></p>
+        <p th:text="${funcion.pelicula.sinopsis}"></p>
+        <p>Sala: <span th:text="${funcion.sala}"></span></p>
+        <p>Fecha y hora:
+            <span th:text="${#temporals.format(funcion.fechaHora, 'dd/MM/yyyy HH:mm')}"></span>
+        </p>
+        <p>Precio: ₡<span th:text="${funcion.precio}"></span></p>
+    </article>
+</body>
+</html>

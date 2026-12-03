@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Administración | Cine Luciérnaga</title>
+</head>
+<body>
+    <h1>Panel de administración</h1>
+<a th:href="@{/admin/peliculas}">Administrar películas</a>
+<a th:href="@{/admin/funciones}">Administrar funciones</a>
+<a th:href="@{/admin/usuarios}">Administrar usuarios</a>
+    <form method="post" th:action="@{/logout}">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+</body>
+</html>

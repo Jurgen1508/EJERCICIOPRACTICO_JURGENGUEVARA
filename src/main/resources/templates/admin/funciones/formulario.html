@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Función | Cine Luciérnaga</title>
+</head>
+<body>
+    <h1 th:text="${soloLectura ? 'Consultar función' :
+            (funcionId == null ? 'Agregar función' : 'Editar función')}"></h1>
+
+    <a th:href="@{/admin/funciones}">Volver al listado</a>
+    <p th:if="${error != null}" th:text="${error}"></p>
+
+    <form method="post" th:action="@{/admin/funciones/guardar}"
+          th:object="${funcion}">
+        <input th:if="${funcionId != null}" type="hidden"
+               name="funcionId" th:value="${funcionId}">
+
+        <p>
+            <label for="peliculaId">Película</label>
+            <select id="peliculaId" name="peliculaId" required
+                    th:disabled="${soloLectura}">
+                <option value="">Seleccioná una película</option>
+                <option th:each="pelicula : ${peliculas}"
+                        th:value="${pelicula.id}"
+                        th:selected="${pelicula.id == peliculaId}"
+                        th:text="${pelicula.titulo}"></option>
+            </select>
+        </p>
+
+        <p>
+            <label for="sala">Sala</label>
+            <input type="text" th:field="*{sala}" maxlength="50"
+                   required th:readonly="${soloLectura}">
+        </p>
+
+        <p>
+            <label for="fechaHora">Fecha y hora</label>
+            <input type="datetime-local" th:field="*{fechaHora}" step="1"
+                   required th:readonly="${soloLectura}">
+        </p>
+
+        <p>
+            <label for="precio">Precio</label>
+            <input type="number" th:field="*{precio}" min="0"
+                   max="99999999.99" step="0.01" required th:readonly="${soloLectura}">
+        </p>
+
+        <p>
+            <label for="capacidad">Capacidad</label>
+            <input type="number" th:field="*{capacidad}" min="1" max="65535"
+                   required th:readonly="${soloLectura}">
+        </p>
+
+        <button th:unless="${soloLectura}" type="submit">Guardar</button>
+    </form>
+</body>
+</html>

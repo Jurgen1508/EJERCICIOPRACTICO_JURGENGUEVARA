@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Películas | Cine Luciérnaga</title>
+</head>
+<body>
+    <h1>Administrar películas</h1>
+
+    <a th:href="@{/admin}">Volver al panel</a>
+    <a th:href="@{/admin/peliculas/nueva}">Agregar película</a>
+
+    <p th:if="${confirmacion != null}" th:text="${confirmacion}"></p>
+    <p th:if="${error != null}" th:text="${error}"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Título</th>
+                <th scope="col">Género</th>
+                <th scope="col">Duración</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="pelicula : ${peliculas}">
+                <td th:text="${pelicula.titulo}"></td>
+                <td th:text="${pelicula.genero}"></td>
+                <td th:text="${pelicula.duracionMin + ' min'}"></td>
+                <td th:text="${pelicula.activa ? 'Activa' : 'Inactiva'}"></td>
+                <td>
+                    <a th:href="@{/admin/peliculas/{id}(id=${pelicula.id})}">Consultar</a>
+                    <a th:href="@{/admin/peliculas/{id}/editar(id=${pelicula.id})}">Editar</a>
+                    <form th:if="${pelicula.activa}" method="post"
+                          th:action="@{/admin/peliculas/{id}/desactivar(id=${pelicula.id})}">
+                        <button type="submit">Desactivar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
